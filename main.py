@@ -27,6 +27,8 @@ def check_line(line: str) -> str:
         raise ValueError(f"line is {len(line)} characters, gate is 1-280")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if not line.strip():
+        raise ValueError("entry must not be only white space")
     return line
 
 
